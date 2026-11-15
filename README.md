@@ -31,8 +31,8 @@ wscript          Build rules — usually no need to edit
 The watchface settings page lets you choose between the DS9 Credits, TNG
 Credits, and TNG Monitors fonts.
 
-By default this project is configured as a watchapp. To make it a watchface,
-set `pebble.watchapp.watchface` to `true` in `package.json`.
+This project is configured as a watchface with
+`pebble.watchapp.watchface` set to `true` in `package.json`.
 
 ## Documentation
 
