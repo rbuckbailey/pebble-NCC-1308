@@ -1,5 +1,5 @@
 {
-    "displayName": "LCARS Telemetry",
+    "displayName": "NCC-1308",
     "uuid": "e4b8c1a2-7f3d-4e9b-9a1c-5d2f8e6b3a10",
     "sdkVersion": "3",
     "enableMultiJS": true,
@@ -10,8 +10,8 @@
         "watchface": true
     },
     "capabilities": [
-        "location",
-        "configurable"
+        "configurable",
+        "location"
     ],
     "messageKeys": {
         "KEY_TEMP_CURR": 10000,
@@ -317,9 +317,9 @@
             }
         ]
     },
-    "name": "lcars-round2",
-    "shortName": "LCARS Telemetry",
-    "longName": "LCARS Telemetry",
+    "name": "ncc-1308",
+    "shortName": "NCC-1308",
+    "longName": "NCC-1308",
     "versionLabel": "1.0.0",
     "companyName": "Buck",
     "manifestVersion": 2,

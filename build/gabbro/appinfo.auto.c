@@ -9,7 +9,7 @@ const PebbleProcessInfo __pbl_app_info __attribute__((__section__(".pbl_header")
   .load_size = 0xb6b6,
   .offset = 0xb6b6b6b6,
   .crc = 0xb6b6b6b6,
-  .name = "LCARS Telemetry",
+  .name = "NCC-1308",
   .company = "Buck",
   .icon_resource_id = DEFAULT_MENU_ICON,
   .sym_table_addr = 0xA7A7A7A7,

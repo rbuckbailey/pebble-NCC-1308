@@ -1,5 +1,5 @@
 {
-  "name": "lcars-round2",
+  "name": "ncc-1308",
   "author": "Buck",
   "version": "1.0.0",
   "keywords": ["pebble-app"],
@@ -8,7 +8,7 @@
     "@rebble/clay": "^1.0.0"
   },
   "pebble": {
-    "displayName": "LCARS Telemetry",
+    "displayName": "NCC-1308",
     "uuid": "e4b8c1a2-7f3d-4e9b-9a1c-5d2f8e6b3a10",
     "sdkVersion": "3",
     "enableMultiJS": true,

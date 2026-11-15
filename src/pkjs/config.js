@@ -1,5 +1,5 @@
 module.exports = [
-  { "type": "heading", "defaultValue": "LCARS Telemetry Settings" },
+  { "type": "heading", "defaultValue": "NCC-1308 Settings" },
   {
     "type": "section",
     "items": [

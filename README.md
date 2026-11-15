@@ -1,4 +1,4 @@
-# lcars-round2
+# NCC-1308
 
 Round LCARS watchface for Pebble Time Round 2, written in C using the Pebble SDK.
 

@@ -458,10 +458,13 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   }
 
   // 4. Weather Icon + Temperature Readout (Top Left)
+  
+
   if (s_weather_bitmap) {
-    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(24, 51, 26, 26));
+    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(24, 54, 26, 26));
   }
-  graphics_context_set_text_color(ctx, GColorWhite);
+ 
+ graphics_context_set_text_color(ctx, GColorWhite);
   graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(57, 53, 98, 26),
                      GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft, NULL);
 
