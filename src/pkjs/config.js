@@ -11,8 +11,13 @@ module.exports = [
         "options": [
           { "label": "TNG Credits (Default)", "value": "0" },
           { "label": "TNG Monitors (Condensed)", "value": "1" },
-          { "label": "DS9 Credits", "value": "2" }
+          { "label": "DS9 Credits", "value": "2" },
+          { "label": "Custom Imported (.ttf)", "value": "3" }
         ]
+      },
+      {
+        "type": "customTtfImporter",
+        "id": "customTtfImporter"
       },
       {
         "type": "select",
@@ -20,7 +25,6 @@ module.exports = [
         "defaultValue": "60",
         "label": "Clock Digit Size",
         "options": [
-          { "label": "Compact (32pt)", "value": "32" },
           { "label": "Large (60pt)", "value": "60" },
           { "label": "Standard (48pt)", "value": "48" }
         ]

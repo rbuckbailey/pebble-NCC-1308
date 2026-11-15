@@ -10,8 +10,8 @@
         "watchface": true
     },
     "capabilities": [
-        "configurable",
-        "location"
+        "location",
+        "configurable"
     ],
     "messageKeys": {
         "KEY_TEMP_CURR": 10000,
@@ -24,7 +24,11 @@
         "KEY_USE_KM": 10007,
         "KEY_STEP_GOAL": 10008,
         "KEY_NUMBER_FONT": 10009,
-        "KEY_CLOCK_FONT_SIZE": 10010
+        "KEY_CLOCK_FONT_SIZE": 10010,
+        "KEY_CUSTOM_FONT_READY": 10011,
+        "KEY_CUSTOM_GLYPH_IDX": 10012,
+        "KEY_CUSTOM_GLYPH_META": 10013,
+        "KEY_CUSTOM_GLYPH_DATA": 10014
     },
     "resources": {
         "media": [
@@ -330,6 +334,10 @@
         "KEY_USE_KM": 10007,
         "KEY_STEP_GOAL": 10008,
         "KEY_NUMBER_FONT": 10009,
-        "KEY_CLOCK_FONT_SIZE": 10010
+        "KEY_CLOCK_FONT_SIZE": 10010,
+        "KEY_CUSTOM_FONT_READY": 10011,
+        "KEY_CUSTOM_GLYPH_IDX": 10012,
+        "KEY_CUSTOM_GLYPH_META": 10013,
+        "KEY_CUSTOM_GLYPH_DATA": 10014
     }
 }

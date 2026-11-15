@@ -14,7 +14,7 @@ typedef struct {
   int temp_curr_f;
   int temp_high_f;
   int weather_icon_idx;
-  int number_font_idx; // 0 = TNG_Credits, 1 = TNG_Monitors, 2 = DS9_Credits
+  int number_font_idx; // 0 = TNG_Credits, 1 = TNG_Monitors, 2 = DS9_Credits, 3 = Custom
   int clock_font_size; // 32, 48, or 60
 } ClaySettings;
 
@@ -101,6 +101,14 @@ static bool bg_has_artwork_at(int x, int y) {
   return true;
 }
 
+static void request_weather_from_phone(void) {
+  DictionaryIterator *iter;
+  if (app_message_outbox_begin(&iter) == APP_MSG_OK) {
+    dict_write_uint8(iter, MESSAGE_KEY_KEY_WEATHER_ICON, 1);
+    app_message_outbox_send();
+  }
+}
+
 // Draws a pip rectangle masked strictly to non-black pixels of s_lcars_bg
 static void draw_masked_pip(GContext *ctx, GRect rect, GColor color) {
   graphics_context_set_stroke_color(ctx, color);
@@ -115,6 +123,83 @@ static void draw_masked_pip(GContext *ctx, GRect rect, GColor color) {
   }
 }
 
+#define CUSTOM_GLYPH_BASE_KEY 20
+#define NUM_CUSTOM_GLYPHS 11 // '0'-'9', ':'
+#define MAX_GLYPH_BYTES 384
+
+typedef struct {
+  uint8_t width;
+  uint8_t height;
+  uint8_t row_bytes;
+  uint8_t data[MAX_GLYPH_BYTES];
+} CustomGlyph;
+
+static CustomGlyph s_custom_glyphs[NUM_CUSTOM_GLYPHS];
+static bool s_has_custom_font = false;
+
+static void load_custom_glyphs_from_persist(void) {
+  int valid_count = 0;
+  for (int i = 0; i < NUM_CUSTOM_GLYPHS; i++) {
+    if (persist_exists(CUSTOM_GLYPH_BASE_KEY + i)) {
+      persist_read_data(CUSTOM_GLYPH_BASE_KEY + i, &s_custom_glyphs[i], sizeof(CustomGlyph));
+      if (s_custom_glyphs[i].width > 0 && s_custom_glyphs[i].height > 0) {
+        valid_count++;
+      }
+    }
+  }
+  s_has_custom_font = (valid_count == NUM_CUSTOM_GLYPHS);
+}
+
+static int char_to_custom_idx(char c) {
+  if (c >= '0' && c <= '9') return c - '0';
+  if (c == ':') return 10;
+  return -1;
+}
+
+// Draws s_time_buf centered inside target_rect using the imported 1-bit font glyphs (32, 48, or 60px)
+static void draw_custom_clock_text(GContext *ctx, const char *str, GRect target_rect, int target_size) {
+  if (target_size != 32 && target_size != 48 && target_size != 60) target_size = 60;
+
+  int total_w = 0;
+  int spacing = (target_size == 32) ? 2 : (target_size == 48) ? 2 : 3;
+
+  for (int i = 0; str[i]; i++) {
+    int gidx = char_to_custom_idx(str[i]);
+    if (gidx >= 0) {
+      int gw = (s_custom_glyphs[gidx].width * target_size) / 60;
+      total_w += gw + (str[i + 1] ? spacing : 0);
+    }
+  }
+
+  int cur_x = target_rect.origin.x + (target_rect.size.w - total_w) / 2;
+  int cur_y = target_rect.origin.y + (target_rect.size.h - target_size) / 2;
+
+  graphics_context_set_stroke_color(ctx, GColorWhite);
+
+  for (int i = 0; str[i]; i++) {
+    int gidx = char_to_custom_idx(str[i]);
+    if (gidx < 0) continue;
+
+    CustomGlyph *g = &s_custom_glyphs[gidx];
+    int draw_w = (g->width * target_size) / 60;
+    int draw_h = (g->height * target_size) / 60;
+
+    for (int dy = 0; dy < draw_h; dy++) {
+      int sy = (dy * 60) / target_size;
+      if (sy >= g->height) sy = g->height - 1;
+      for (int dx = 0; dx < draw_w; dx++) {
+        int sx = (dx * 60) / target_size;
+        if (sx >= g->width) sx = g->width - 1;
+        uint8_t byte_val = g->data[sy * g->row_bytes + (sx >> 3)];
+        if (byte_val & (1 << (sx & 7))) {
+          graphics_draw_pixel(ctx, GPoint(cur_x + dx, cur_y + dy));
+        }
+      }
+    }
+    cur_x += draw_w + spacing;
+  }
+}
+
 static void unload_number_fonts(void) {
   if (s_font_60) { fonts_unload_custom_font(s_font_60); s_font_60 = NULL; }
   if (s_font_48) { fonts_unload_custom_font(s_font_48); s_font_48 = NULL; }
@@ -126,8 +211,9 @@ static void unload_number_fonts(void) {
 }
 
 static void load_number_fonts(int idx) {
-  if (idx < 0 || idx > 2) idx = 0;
-  if (idx == s_loaded_font_idx && s_font_60 && s_font_48 && s_font_32 &&
+  if (idx < 0 || idx > 3) idx = 0;
+  int lookup_idx = (idx == 3) ? 0 : idx; // Custom imported clock falls back to Krupper for small labels
+  if (lookup_idx == s_loaded_font_idx && s_font_60 && s_font_48 && s_font_32 &&
       s_font_22 && s_font_18 && s_font_16) return;
 
   unload_number_fonts();
@@ -143,14 +229,14 @@ static void load_number_fonts(int idx) {
       RESOURCE_ID_FONT_LCARS_22, RESOURCE_ID_FONT_LCARS_32,
       RESOURCE_ID_FONT_LCARS_48, RESOURCE_ID_FONT_LCARS_60 }
   };
-  const uint32_t *resources = font_resource_ids[idx];
+  const uint32_t *resources = font_resource_ids[lookup_idx];
   s_font_16 = fonts_load_custom_font(resource_get_handle(resources[0]));
   s_font_18 = fonts_load_custom_font(resource_get_handle(resources[1]));
   s_font_22 = fonts_load_custom_font(resource_get_handle(resources[2]));
   s_font_32 = fonts_load_custom_font(resource_get_handle(resources[3]));
   s_font_48 = fonts_load_custom_font(resource_get_handle(resources[4]));
   s_font_60 = fonts_load_custom_font(resource_get_handle(resources[5]));
-  s_loaded_font_idx = idx;
+  s_loaded_font_idx = lookup_idx;
 }
 
 static void load_weather_bitmap(int idx) {
@@ -314,12 +400,17 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     graphics_draw_text(ctx, s_day_buf, s_font_32, GRect(68, 64, 124, 22),
                        GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, NULL);
 
-  GRect active_time_rect = is_32 ? GRect(54, 103, 150, 40) :
-                           is_48 ? GRect(42, 96, 174, 54) : GRect(36, 90, 182, 72);
-  graphics_draw_text(ctx, s_time_buf, clock_font, active_time_rect,
-                     GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+    GRect idle_time_rect = is_32 ? GRect(68, 108, 124, 40) :
+                           is_48 ? GRect(64, 103, 132, 54) : GRect(32, 90, 200, 72);
+    if (s_settings.number_font_idx == 3 && s_has_custom_font) {
+      draw_custom_clock_text(ctx, s_time_buf, idle_time_rect, s_settings.clock_font_size);
+    } else {
+      graphics_draw_text(ctx, s_time_buf, clock_font, idle_time_rect,
+                         GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+    }
 
-    graphics_draw_text(ctx, s_idle_date_buf, s_font_32, GRect(68, 156, 124, 26),
+    // date at bottom
+    graphics_draw_text(ctx, s_idle_date_buf, s_font_32, GRect(68, 160, 124, 26),
                        GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, NULL);
     return;
   }
@@ -363,15 +454,15 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   if (s_settings.show_seconds) {
     time_t now = time(NULL);
     struct tm *t = localtime(&now);
-    draw_seconds_dial(ctx, GPoint(182, 64), 14, t->tm_sec);
+    draw_seconds_dial(ctx, GPoint(182, 61), 14, t->tm_sec);
   }
 
   // 4. Weather Icon + Temperature Readout (Top Left)
   if (s_weather_bitmap) {
-    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(24, 54, 26, 26));
+    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(24, 51, 26, 26));
   }
   graphics_context_set_text_color(ctx, GColorWhite);
-  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(58, 56, 98, 26),
+  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(57, 53, 98, 26),
                      GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft, NULL);
 
   // 5. Center Frame: Alarm Bell, Main Time, Day/Month/Date Stack
@@ -379,9 +470,13 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
   //   graphics_draw_bitmap_in_rect(ctx, s_icon_alarm, GRect(14, 98, 18, 18));
   // }
   GRect active_time_rect = is_32 ? GRect(54, 103, 150, 40) :
-                           is_48 ? GRect(42, 96, 174, 54) : GRect(36, 90, 182, 72);
-  graphics_draw_text(ctx, s_time_buf, clock_font, active_time_rect,
-                     GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+                           is_48 ? GRect(42, 96, 174, 54) : GRect(32, 90, 200, 72);
+  if (s_settings.number_font_idx == 3 && s_has_custom_font) {
+    draw_custom_clock_text(ctx, s_time_buf, active_time_rect, s_settings.clock_font_size);
+  } else {
+    graphics_draw_text(ctx, s_time_buf, clock_font, active_time_rect,
+                       GTextOverflowModeFill, GTextAlignmentCenter, NULL);
+  }
 
   graphics_context_set_text_color(ctx, GColorBlack);
   graphics_draw_text(ctx, s_day_buf, s_font_day, GRect(222, 92, 36, 20),
@@ -392,12 +487,6 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
                      GTextOverflowModeFill, GTextAlignmentCenter, NULL);
   graphics_draw_text(ctx, s_date_buf, s_font_22, GRect(218, 126, 40, 18),
                      GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-/*  graphics_context_set_text_color(ctx, GColorWhite);
-  graphics_draw_text(ctx, s_month_buf, s_font_22, GRect(218, 108, 40, 18),
-                     GTextOverflowModeFill, GTextAlignmentRight, NULL);
-  graphics_draw_text(ctx, s_date_buf, s_font_22, GRect(218, 126, 40, 18),
-                     GTextOverflowModeFill, GTextAlignmentRight, NULL);
-*/
 
   // 6. Bottom Telemetry (Active Minutes, HR, Steps, Distance)
   graphics_draw_text(ctx, s_active_buf, s_font_22, GRect(52, 182, 70, 24),
@@ -413,6 +502,9 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
 
 static void tick_handler(struct tm *tick_time, TimeUnits units_changed) {
   if (units_changed & MINUTE_UNIT) {
+    if (tick_time->tm_min == 0 || tick_time->tm_min == 30) {
+      request_weather_from_phone();
+    }
     update_time_strings(tick_time);
     update_health_and_weather();
     if (s_settings.idle_on_dnd && quiet_time_is_active()) {
@@ -460,6 +552,27 @@ static void inbox_received_handler(DictionaryIterator *iter, void *context) {
     s_settings.clock_font_size = (t->type == TUPLE_CSTRING) ? atoi(t->value->cstring) : (int)t->value->int32;
   }
 
+  Tuple *t_gidx = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_IDX);
+  Tuple *t_gmeta = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_META);
+  Tuple *t_gdata = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_DATA);
+  if (t_gidx && t_gmeta && t_gdata) {
+    int gidx = (int)t_gidx->value->int32;
+    if (gidx >= 0 && gidx < NUM_CUSTOM_GLYPHS) {
+      uint32_t meta = (uint32_t)t_gmeta->value->int32;
+      s_custom_glyphs[gidx].width = meta & 0xFF;
+      s_custom_glyphs[gidx].height = (meta >> 8) & 0xFF;
+      s_custom_glyphs[gidx].row_bytes = (meta >> 16) & 0xFF;
+      int len = t_gdata->length < MAX_GLYPH_BYTES ? t_gdata->length : MAX_GLYPH_BYTES;
+      memset(s_custom_glyphs[gidx].data, 0, MAX_GLYPH_BYTES);
+      memcpy(s_custom_glyphs[gidx].data, t_gdata->value->data, len);
+      persist_write_data(CUSTOM_GLYPH_BASE_KEY + gidx, &s_custom_glyphs[gidx], sizeof(CustomGlyph));
+    }
+  }
+
+  if (dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_FONT_READY)) {
+    s_has_custom_font = true;
+    layer_mark_dirty(s_canvas_layer);
+  }
   load_number_fonts(s_settings.number_font_idx);
 
   save_settings();
@@ -504,6 +617,7 @@ static void window_unload(Window *window) {
 
 static void init(void) {
   load_settings();
+  load_custom_glyphs_from_persist();
   s_main_window = window_create();
   window_set_window_handlers(s_main_window, (WindowHandlers){
     .load = window_load,
@@ -525,7 +639,7 @@ static void init(void) {
   app_focus_service_subscribe_handlers((AppFocusHandlers){ .did_focus = focus_handler });
 
   app_message_register_inbox_received(inbox_received_handler);
-  app_message_open(256, 64);
+  app_message_open(512, 64);
 
   update_tick_subscription();
   schedule_idle_timer();

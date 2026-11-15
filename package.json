@@ -17,7 +17,7 @@
       "watchface": true
     },
     "capabilities": ["location", "configurable"],
-    "messageKeys": [
+      "messageKeys": [
       "KEY_TEMP_CURR",
       "KEY_TEMP_HIGH",
       "KEY_WEATHER_ICON",
@@ -28,7 +28,11 @@
       "KEY_USE_KM",
       "KEY_STEP_GOAL",
       "KEY_NUMBER_FONT",
-      "KEY_CLOCK_FONT_SIZE"
+      "KEY_CLOCK_FONT_SIZE",
+      "KEY_CUSTOM_FONT_READY",
+      "KEY_CUSTOM_GLYPH_IDX",
+      "KEY_CUSTOM_GLYPH_META",
+      "KEY_CUSTOM_GLYPH_DATA"
     ],
     "resources": {
       "media": [
