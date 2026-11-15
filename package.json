@@ -68,21 +68,27 @@
         { "type": "bitmap", "name": "IMAGE_WEATHER_26", "file": "images/weather/26.png" },
         { "type": "bitmap", "name": "IMAGE_WEATHER_27", "file": "images/weather/27.png" },
 
-        { "type": "font", "name": "FONT_KRUPPER_60", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9:]" },
-        { "type": "font", "name": "FONT_KRUPPER_48", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9:]" },
+        { "type": "font", "name": "FONT_KRUPPER_60", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_KRUPPER_48", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_KRUPPER_32", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
         { "type": "font", "name": "FONT_KRUPPER_22", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
         { "type": "font", "name": "FONT_KRUPPER_16", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
 
-        { "type": "font", "name": "FONT_MONITORS_60", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9:]" },
-        { "type": "font", "name": "FONT_MONITORS_48", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9:]" },
+        { "type": "font", "name": "FONT_KRUPPER_18", "file": "fonts/TNG_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+
+        { "type": "font", "name": "FONT_MONITORS_60", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_MONITORS_48", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_MONITORS_32", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
         { "type": "font", "name": "FONT_MONITORS_22", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
-        { "type": "font", "name": "FONT_MONITORS_18", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[A-Z]" },
+        { "type": "font", "name": "FONT_MONITORS_18", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
         { "type": "font", "name": "FONT_MONITORS_16", "file": "fonts/TNG_Monitors.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
 
-        { "type": "font", "name": "FONT_LCARS_60", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9:]" },
-        { "type": "font", "name": "FONT_LCARS_48", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9:]" },
+        { "type": "font", "name": "FONT_LCARS_60", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_LCARS_48", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_LCARS_32", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
         { "type": "font", "name": "FONT_LCARS_22", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
-        { "type": "font", "name": "FONT_LCARS_16", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" }
+        { "type": "font", "name": "FONT_LCARS_16", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" },
+        { "type": "font", "name": "FONT_LCARS_18", "file": "fonts/DS9_Credits.ttf", "characterRegex": "[0-9A-Z:/°.-]" }
       ]
     }
   }

@@ -207,13 +207,19 @@
                 "type": "font",
                 "name": "FONT_KRUPPER_60",
                 "file": "fonts/TNG_Credits.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
                 "name": "FONT_KRUPPER_48",
                 "file": "fonts/TNG_Credits.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
+            },
+            {
+                "type": "font",
+                "name": "FONT_KRUPPER_32",
+                "file": "fonts/TNG_Credits.ttf",
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
@@ -229,15 +235,27 @@
             },
             {
                 "type": "font",
+                "name": "FONT_KRUPPER_18",
+                "file": "fonts/TNG_Credits.ttf",
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
+            },
+            {
+                "type": "font",
                 "name": "FONT_MONITORS_60",
                 "file": "fonts/TNG_Monitors.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
                 "name": "FONT_MONITORS_48",
                 "file": "fonts/TNG_Monitors.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
+            },
+            {
+                "type": "font",
+                "name": "FONT_MONITORS_32",
+                "file": "fonts/TNG_Monitors.ttf",
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
@@ -249,7 +267,7 @@
                 "type": "font",
                 "name": "FONT_MONITORS_18",
                 "file": "fonts/TNG_Monitors.ttf",
-                "characterRegex": "[A-Z]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
@@ -261,13 +279,19 @@
                 "type": "font",
                 "name": "FONT_LCARS_60",
                 "file": "fonts/DS9_Credits.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
                 "name": "FONT_LCARS_48",
                 "file": "fonts/DS9_Credits.ttf",
-                "characterRegex": "[0-9:]"
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
+            },
+            {
+                "type": "font",
+                "name": "FONT_LCARS_32",
+                "file": "fonts/DS9_Credits.ttf",
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
             },
             {
                 "type": "font",
@@ -278,6 +302,12 @@
             {
                 "type": "font",
                 "name": "FONT_LCARS_16",
+                "file": "fonts/DS9_Credits.ttf",
+                "characterRegex": "[0-9A-Z:/\u00b0.-]"
+            },
+            {
+                "type": "font",
+                "name": "FONT_LCARS_18",
                 "file": "fonts/DS9_Credits.ttf",
                 "characterRegex": "[0-9A-Z:/\u00b0.-]"
             }

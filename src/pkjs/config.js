@@ -20,6 +20,7 @@ module.exports = [
         "defaultValue": "60",
         "label": "Clock Digit Size",
         "options": [
+          { "label": "Compact (32pt)", "value": "32" },
           { "label": "Large (60pt)", "value": "60" },
           { "label": "Standard (48pt)", "value": "48" }
         ]
