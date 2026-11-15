@@ -486,7 +486,7 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(23, 54, 26, 26));
   }
   graphics_context_set_text_color(ctx, GColorWhite);
-  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(58, 56, 98, 26),
+  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(56, 52, 98, 26),
                      GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft, NULL);
 
   // 5. Center Frame: Alarm Bell, Main Time, Day/Month/Date Stack
