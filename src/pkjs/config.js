@@ -78,5 +78,11 @@ module.exports = [
       }
     ]
   },
+  {
+        "type": "toggle",
+        "messageKey": "KEY_WEATHER_ICON_BLACK",
+        "label": "Use Black Weather Icons",
+        "defaultValue": false
+  },
   { "type": "submit", "defaultValue": "Save Settings" }
 ];

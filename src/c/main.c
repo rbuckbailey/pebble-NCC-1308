@@ -13,9 +13,10 @@ typedef struct {
   int step_goal;
   int temp_curr_f;
   int temp_high_f;
-  int weather_icon_idx;
   int number_font_idx; // 0 = TNG_Credits, 1 = TNG_Monitors, 2 = DS9_Credits, 3 = Custom
   int clock_font_size; // 32, 48, or 60
+  int weather_icon_idx;
+  bool weather_icon_black;
 } ClaySettings;
 
 static ClaySettings s_settings;
@@ -239,16 +240,38 @@ static void load_number_fonts(int idx) {
   s_loaded_font_idx = lookup_idx;
 }
 
-static void load_weather_bitmap(int idx) {
-  if (idx < 0 || idx >= NUM_WEATHER_ICONS) idx = 1;
-  if (idx == s_loaded_weather_idx && s_weather_bitmap) return;
+static bool s_loaded_weather_black = false;
+
+static void invert_bitmap_rgb_in_place(GBitmap *bmp) {
+  if (!bmp || gbitmap_get_format(bmp) != GBitmapFormat8Bit) return;
+  GRect bounds = gbitmap_get_bounds(bmp);
+  for (int y = bounds.origin.y; y < bounds.origin.y + bounds.size.h; y++) {
+    GBitmapDataRowInfo row = gbitmap_get_data_row_info(bmp, y);
+    for (int x = row.min_x; x <= row.max_x; x++) {
+      uint8_t argb = row.data[x];
+      uint8_t alpha = argb & 0xC0;
+      if (alpha > 0) {
+        // Invert the 6 RGB bits while keeping the 2 alpha bits intact
+        row.data[x] = alpha | (~argb & 0x3F);
+      }
+    }
+  }
+}
+
+static void load_weather_bitmap(int idx, bool black) {
+  if (idx < 0 || idx >= NUM_WEATHER_ICONS) idx = 0;
+  if (idx == s_loaded_weather_idx && black == s_loaded_weather_black && s_weather_bitmap) return;
 
   if (s_weather_bitmap) {
     gbitmap_destroy(s_weather_bitmap);
     s_weather_bitmap = NULL;
   }
   s_weather_bitmap = gbitmap_create_with_resource(WEATHER_RES_IDS[idx]);
+  if (s_weather_bitmap && black) {
+    invert_bitmap_rgb_in_place(s_weather_bitmap);
+  }
   s_loaded_weather_idx = idx;
+  s_loaded_weather_black = black;
 }
 
 static void default_settings(void) {
@@ -263,6 +286,7 @@ static void default_settings(void) {
   s_settings.weather_icon_idx = 1;
   s_settings.number_font_idx = 0;
   s_settings.clock_font_size = 60;
+  s_settings.weather_icon_black = false;
 }
 
 static void load_settings(void) {
@@ -353,7 +377,7 @@ static void update_health_and_weather(void) {
   int c_temp = s_settings.use_celsius ? ((s_settings.temp_curr_f - 32) * 5 / 9) : s_settings.temp_curr_f;
   int h_temp = s_settings.use_celsius ? ((s_settings.temp_high_f - 32) * 5 / 9) : s_settings.temp_high_f;
   snprintf(s_weather_buf, sizeof(s_weather_buf), "%d°/%d°", c_temp, h_temp);
-  load_weather_bitmap(s_settings.weather_icon_idx);
+  load_weather_bitmap(s_settings.weather_icon_idx, s_settings.weather_icon_black);
 }
 
 static void update_time_strings(struct tm *tick_time) {
@@ -457,21 +481,18 @@ static void canvas_update_proc(Layer *layer, GContext *ctx) {
     draw_seconds_dial(ctx, GPoint(182, 61), 14, t->tm_sec);
   }
 
-  // 4. Weather Icon + Temperature Readout (Top Left)
-  
-
+// 4. Weather Icon + Temperature Readout (Top Left)
   if (s_weather_bitmap) {
-    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(24, 54, 26, 26));
+    graphics_draw_bitmap_in_rect(ctx, s_weather_bitmap, GRect(23, 54, 26, 26));
   }
- 
- graphics_context_set_text_color(ctx, GColorWhite);
-  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(57, 53, 98, 26),
+  graphics_context_set_text_color(ctx, GColorWhite);
+  graphics_draw_text(ctx, s_weather_buf, s_font_22, GRect(58, 56, 98, 26),
                      GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft, NULL);
 
   // 5. Center Frame: Alarm Bell, Main Time, Day/Month/Date Stack
-  // if (s_icon_alarm) {
-  //   graphics_draw_bitmap_in_rect(ctx, s_icon_alarm, GRect(14, 98, 18, 18));
-  // }
+  if (s_icon_alarm) {
+     graphics_draw_bitmap_in_rect(ctx, s_icon_alarm, GRect(10, 88, 22, 22));
+   }
   GRect active_time_rect = is_32 ? GRect(54, 103, 150, 40) :
                            is_48 ? GRect(42, 96, 174, 54) : GRect(32, 90, 200, 72);
   if (s_settings.number_font_idx == 3 && s_has_custom_font) {
@@ -554,7 +575,9 @@ static void inbox_received_handler(DictionaryIterator *iter, void *context) {
   if ((t = dict_find(iter, MESSAGE_KEY_KEY_CLOCK_FONT_SIZE))) {
     s_settings.clock_font_size = (t->type == TUPLE_CSTRING) ? atoi(t->value->cstring) : (int)t->value->int32;
   }
-
+ if ((t = dict_find(iter, MESSAGE_KEY_KEY_WEATHER_ICON_BLACK))) {
+  s_settings.weather_icon_black = t->value->int32 == 1;
+ }
   Tuple *t_gidx = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_IDX);
   Tuple *t_gmeta = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_META);
   Tuple *t_gdata = dict_find(iter, MESSAGE_KEY_KEY_CUSTOM_GLYPH_DATA);
@@ -598,7 +621,7 @@ static void window_load(Window *window) {
 
   s_font_day = fonts_load_custom_font(resource_get_handle(RESOURCE_ID_FONT_MONITORS_18));
   load_number_fonts(s_settings.number_font_idx);
-  load_weather_bitmap(s_settings.weather_icon_idx);
+  load_weather_bitmap(s_settings.weather_icon_idx, s_settings.weather_icon_black);
 
   s_canvas_layer = layer_create(bounds);
   layer_set_update_proc(s_canvas_layer, canvas_update_proc);

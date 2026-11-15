@@ -780,8 +780,6 @@ Discarded input sections
                 0x00000000        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
  .text.gbitmap_create_blank_with_palette
                 0x00000000        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
- .text.gbitmap_get_bounds
-                0x00000000        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
  .text.gbitmap_get_bytes_per_row
                 0x00000000        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
  .text.gbitmap_get_data
@@ -1351,7 +1349,7 @@ END GROUP
  .note.gnu.build-id
                 0x00000084       0x24 linker stubs
 
-.text           0x000000a8     0x1868
+.text           0x000000a8     0x1938
  *(.text)
  .text          0x000000a8       0x14 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
  *(.text.*)
@@ -1362,439 +1360,447 @@ END GROUP
  .text.window_unload
                 0x00000244       0x8c src/c/main.c.9.o
  .text.load_weather_bitmap
-                0x000002d0       0x5c src/c/main.c.9.o
+                0x000002d0       0xe0 src/c/main.c.9.o
  .text.window_load
-                0x0000032c       0xc4 src/c/main.c.9.o
+                0x000003b0       0xc8 src/c/main.c.9.o
  .text.update_time_strings
-                0x000003f0       0xac src/c/main.c.9.o
+                0x00000478       0xac src/c/main.c.9.o
  .text.update_health_and_weather
-                0x0000049c      0x138 src/c/main.c.9.o
+                0x00000524      0x13c src/c/main.c.9.o
  .text.battery_handler
-                0x000005d4       0x2c src/c/main.c.9.o
+                0x00000660       0x2c src/c/main.c.9.o
  .text.update_tick_subscription
-                0x00000600       0x3c src/c/main.c.9.o
+                0x0000068c       0x3c src/c/main.c.9.o
  .text.set_idle_mode
-                0x0000063c       0x2c src/c/main.c.9.o
+                0x000006c8       0x2c src/c/main.c.9.o
  .text.tick_handler
-                0x00000668       0x6c src/c/main.c.9.o
+                0x000006f4       0x6c src/c/main.c.9.o
  .text.schedule_idle_timer
-                0x000006d4       0x60 src/c/main.c.9.o
+                0x00000760       0x60 src/c/main.c.9.o
  .text.inbox_received_handler
-                0x00000734      0x2ac src/c/main.c.9.o
+                0x000007c0      0x2d4 src/c/main.c.9.o
  .text.backlight_handler
-                0x000009e0       0x14 src/c/main.c.9.o
+                0x00000a94       0x14 src/c/main.c.9.o
  .text.focus_handler
-                0x000009f4        0x4 src/c/main.c.9.o
+                0x00000aa8        0x4 src/c/main.c.9.o
  .text.idle_timer_callback
-                0x000009f8       0x24 src/c/main.c.9.o
+                0x00000aac       0x24 src/c/main.c.9.o
  .text.draw_masked_pip.constprop.0
-                0x00000a1c       0xb4 src/c/main.c.9.o
+                0x00000ad0       0xb4 src/c/main.c.9.o
  .text.tap_handler
-                0x00000ad0       0x10 src/c/main.c.9.o
+                0x00000b84       0x10 src/c/main.c.9.o
  .text.draw_custom_clock_text.constprop.0
-                0x00000ae0      0x1a4 src/c/main.c.9.o
+                0x00000b94      0x1a4 src/c/main.c.9.o
  .text.canvas_update_proc
-                0x00000c84      0x5c0 src/c/main.c.9.o
+                0x00000d38      0x5cc src/c/main.c.9.o
  .text.bt_handler
-                0x00001244       0x28 src/c/main.c.9.o
+                0x00001304       0x28 src/c/main.c.9.o
  .text.startup.main
-                0x0000126c      0x1b4 src/c/main.c.9.o
-                0x0000126c                main
+                0x0000132c      0x1b8 src/c/main.c.9.o
+                0x0000132c                main
  .text.accel_tap_service_subscribe
-                0x00001420        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001420                accel_tap_service_subscribe
+                0x000014e4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000014e4                accel_tap_service_subscribe
  .text.accel_tap_service_unsubscribe
-                0x0000142c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000142c                accel_tap_service_unsubscribe
+                0x000014f0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000014f0                accel_tap_service_unsubscribe
  .text.app_event_loop
-                0x00001438        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001438                app_event_loop
+                0x000014fc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000014fc                app_event_loop
  .text.app_message_open
-                0x00001444        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001444                app_message_open
+                0x00001508        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001508                app_message_open
  .text.app_timer_cancel
-                0x00001450        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001450                app_timer_cancel
+                0x00001514        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001514                app_timer_cancel
  .text.app_timer_register
-                0x0000145c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000145c                app_timer_register
- .text.atoi     0x00001468        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001468                atoi
+                0x00001520        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001520                app_timer_register
+ .text.atoi     0x0000152c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000152c                atoi
  .text.battery_state_service_peek
-                0x00001474        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001474                battery_state_service_peek
+                0x00001538        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001538                battery_state_service_peek
  .text.battery_state_service_subscribe
-                0x00001480        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001480                battery_state_service_subscribe
+                0x00001544        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001544                battery_state_service_subscribe
  .text.battery_state_service_unsubscribe
-                0x0000148c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000148c                battery_state_service_unsubscribe
+                0x00001550        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001550                battery_state_service_unsubscribe
  .text.clock_is_24h_style
-                0x00001498        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001498                clock_is_24h_style
+                0x0000155c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000155c                clock_is_24h_style
  .text.cos_lookup
-                0x000014a4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014a4                cos_lookup
+                0x00001568        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001568                cos_lookup
  .text.dict_find
-                0x000014b0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014b0                dict_find
+                0x00001574        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001574                dict_find
  .text.dict_write_uint8
-                0x000014bc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014bc                dict_write_uint8
+                0x00001580        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001580                dict_write_uint8
  .text.fonts_load_custom_font
-                0x000014c8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014c8                fonts_load_custom_font
+                0x0000158c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000158c                fonts_load_custom_font
  .text.fonts_unload_custom_font
-                0x000014d4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014d4                fonts_unload_custom_font
+                0x00001598        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001598                fonts_unload_custom_font
  .text.gbitmap_create_with_resource
-                0x000014e0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014e0                gbitmap_create_with_resource
+                0x000015a4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015a4                gbitmap_create_with_resource
  .text.gbitmap_destroy
-                0x000014ec        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014ec                gbitmap_destroy
+                0x000015b0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015b0                gbitmap_destroy
  .text.graphics_context_set_compositing_mode
-                0x000014f8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000014f8                graphics_context_set_compositing_mode
+                0x000015bc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015bc                graphics_context_set_compositing_mode
  .text.graphics_draw_bitmap_in_rect
-                0x00001504        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001504                graphics_draw_bitmap_in_rect
+                0x000015c8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015c8                graphics_draw_bitmap_in_rect
  .text.graphics_draw_line
-                0x00001510        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001510                graphics_draw_line
+                0x000015d4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015d4                graphics_draw_line
  .text.graphics_draw_pixel
-                0x0000151c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000151c                graphics_draw_pixel
+                0x000015e0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015e0                graphics_draw_pixel
  .text.graphics_fill_circle
-                0x00001528        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001528                graphics_fill_circle
+                0x000015ec        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015ec                graphics_fill_circle
  .text.graphics_fill_rect
-                0x00001534        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001534                graphics_fill_rect
+                0x000015f8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000015f8                graphics_fill_rect
  .text.layer_add_child
-                0x00001540        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001540                layer_add_child
+                0x00001604        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001604                layer_add_child
  .text.layer_create
-                0x0000154c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000154c                layer_create
+                0x00001610        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001610                layer_create
  .text.layer_destroy
-                0x00001558        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001558                layer_destroy
+                0x0000161c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000161c                layer_destroy
  .text.layer_get_bounds
-                0x00001564        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001564                layer_get_bounds
+                0x00001628        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001628                layer_get_bounds
  .text.layer_mark_dirty
-                0x00001570        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001570                layer_mark_dirty
+                0x00001634        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001634                layer_mark_dirty
  .text.layer_set_update_proc
-                0x0000157c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000157c                layer_set_update_proc
- .text.memcpy   0x00001588        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001588                memcpy
- .text.memset   0x00001594        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001594                memset
+                0x00001640        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001640                layer_set_update_proc
+ .text.memcpy   0x0000164c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000164c                memcpy
+ .text.memset   0x00001658        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001658                memset
  .text.persist_exists
-                0x000015a0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015a0                persist_exists
+                0x00001664        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001664                persist_exists
  .text.resource_get_handle
-                0x000015ac        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015ac                resource_get_handle
+                0x00001670        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001670                resource_get_handle
  .text.sin_lookup
-                0x000015b8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015b8                sin_lookup
+                0x0000167c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000167c                sin_lookup
  .text.snprintf
-                0x000015c4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015c4                snprintf
- .text.strcpy   0x000015d0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015d0                strcpy
+                0x00001688        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001688                snprintf
+ .text.strcpy   0x00001694        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001694                strcpy
  .text.strftime
-                0x000015dc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015dc                strftime
+                0x000016a0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016a0                strftime
  .text.tick_timer_service_subscribe
-                0x000015e8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015e8                tick_timer_service_subscribe
+                0x000016ac        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016ac                tick_timer_service_subscribe
  .text.tick_timer_service_unsubscribe
-                0x000015f4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000015f4                tick_timer_service_unsubscribe
+                0x000016b8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016b8                tick_timer_service_unsubscribe
  .text.window_create
-                0x00001600        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001600                window_create
+                0x000016c4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016c4                window_create
  .text.window_destroy
-                0x0000160c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000160c                window_destroy
+                0x000016d0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016d0                window_destroy
  .text.window_get_root_layer
-                0x00001618        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001618                window_get_root_layer
+                0x000016dc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016dc                window_get_root_layer
  .text.window_set_window_handlers
-                0x00001624        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001624                window_set_window_handlers
+                0x000016e8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016e8                window_set_window_handlers
  .text.window_stack_push
-                0x00001630        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001630                window_stack_push
+                0x000016f4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000016f4                window_stack_push
  .text.app_focus_service_unsubscribe
-                0x0000163c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000163c                app_focus_service_unsubscribe
+                0x00001700        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001700                app_focus_service_unsubscribe
  .text.app_message_outbox_begin
-                0x00001648        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001648                app_message_outbox_begin
+                0x0000170c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000170c                app_message_outbox_begin
  .text.app_message_outbox_send
-                0x00001654        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001654                app_message_outbox_send
+                0x00001718        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001718                app_message_outbox_send
  .text.app_message_register_inbox_received
-                0x00001660        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001660                app_message_register_inbox_received
+                0x00001724        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001724                app_message_register_inbox_received
  .text.graphics_draw_text
-                0x0000166c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000166c                graphics_draw_text
+                0x00001730        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001730                graphics_draw_text
  .text.persist_read_data
-                0x00001678        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001678                persist_read_data
+                0x0000173c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000173c                persist_read_data
  .text.persist_write_data
-                0x00001684        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001684                persist_write_data
+                0x00001748        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001748                persist_write_data
  .text.graphics_context_set_fill_color
-                0x00001690        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001690                graphics_context_set_fill_color
+                0x00001754        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001754                graphics_context_set_fill_color
  .text.graphics_context_set_stroke_color
-                0x0000169c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000169c                graphics_context_set_stroke_color
+                0x00001760        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001760                graphics_context_set_stroke_color
  .text.graphics_context_set_text_color
-                0x000016a8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016a8                graphics_context_set_text_color
+                0x0000176c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000176c                graphics_context_set_text_color
  .text.localtime
-                0x000016b4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016b4                localtime
+                0x00001778        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001778                localtime
+ .text.gbitmap_get_bounds
+                0x00001784        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001784                gbitmap_get_bounds
  .text.gbitmap_get_format
-                0x000016c0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016c0                gbitmap_get_format
+                0x00001790        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001790                gbitmap_get_format
  .text.graphics_context_set_stroke_width
-                0x000016cc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016cc                graphics_context_set_stroke_width
- .text.time     0x000016d8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016d8                time
+                0x0000179c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x0000179c                graphics_context_set_stroke_width
+ .text.time     0x000017a8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017a8                time
  .text.app_focus_service_subscribe_handlers
-                0x000016e4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016e4                app_focus_service_subscribe_handlers
+                0x000017b4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017b4                app_focus_service_subscribe_handlers
  .text.connection_service_peek_pebble_app_connection
-                0x000016f0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016f0                connection_service_peek_pebble_app_connection
+                0x000017c0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017c0                connection_service_peek_pebble_app_connection
  .text.connection_service_subscribe
-                0x000016fc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x000016fc                connection_service_subscribe
+                0x000017cc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017cc                connection_service_subscribe
  .text.connection_service_unsubscribe
-                0x00001708        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001708                connection_service_unsubscribe
+                0x000017d8        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017d8                connection_service_unsubscribe
  .text.gbitmap_get_data_row_info
-                0x00001714        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001714                gbitmap_get_data_row_info
+                0x000017e4        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017e4                gbitmap_get_data_row_info
  .text.health_service_sum_today
-                0x00001720        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001720                health_service_sum_today
+                0x000017f0        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017f0                health_service_sum_today
  .text.health_service_peek_current_value
-                0x0000172c        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x0000172c                health_service_peek_current_value
+                0x000017fc        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x000017fc                health_service_peek_current_value
  .text.quiet_time_is_active
-                0x00001738        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001738                quiet_time_is_active
+                0x00001808        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001808                quiet_time_is_active
  .text.backlight_service_subscribe
-                0x00001744        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001744                backlight_service_subscribe
+                0x00001814        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001814                backlight_service_subscribe
  .text.backlight_service_unsubscribe
-                0x00001750        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
-                0x00001750                backlight_service_unsubscribe
+                0x00001820        0xc /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+                0x00001820                backlight_service_unsubscribe
  .text.pbl_process_entry
-                0x0000175c       0x70 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
-                0x0000175c                pbl_process_entry
+                0x0000182c       0x70 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
+                0x0000182c                pbl_process_entry
  *(.rodata)
  *(.rodata*)
  .rodata.update_time_strings.str1.1
-                0x000017cc       0x3b src/c/main.c.9.o
+                0x0000189c       0x3b src/c/main.c.9.o
                                  0x1b (size before relaxing)
  .rodata.update_health_and_weather.str1.1
-                0x00001807       0x23 src/c/main.c.9.o
- *fill*         0x00001807        0x1 
+                0x000018d7       0x23 src/c/main.c.9.o
+ *fill*         0x000018d7        0x1 
  .rodata.font_resource_ids.0
-                0x00001808       0x48 src/c/main.c.9.o
+                0x000018d8       0x48 src/c/main.c.9.o
  .rodata.s_step_pips
-                0x00001850       0x28 src/c/main.c.9.o
+                0x00001920       0x28 src/c/main.c.9.o
  .rodata.s_batt_pips
-                0x00001878       0x28 src/c/main.c.9.o
+                0x00001948       0x28 src/c/main.c.9.o
  .rodata.WEATHER_RES_IDS
-                0x000018a0       0x70 src/c/main.c.9.o
+                0x00001970       0x70 src/c/main.c.9.o
 
-.glue_7         0x00001910        0x0
- .glue_7        0x00001910        0x0 linker stubs
+.glue_7         0x000019e0        0x0
+ .glue_7        0x000019e0        0x0 linker stubs
 
-.glue_7t        0x00001910        0x0
- .glue_7t       0x00001910        0x0 linker stubs
+.glue_7t        0x000019e0        0x0
+ .glue_7t       0x000019e0        0x0 linker stubs
 
-.vfp11_veneer   0x00001910        0x0
- .vfp11_veneer  0x00001910        0x0 linker stubs
+.vfp11_veneer   0x000019e0        0x0
+ .vfp11_veneer  0x000019e0        0x0 linker stubs
 
-.v4_bx          0x00001910        0x0
- .v4_bx         0x00001910        0x0 linker stubs
+.v4_bx          0x000019e0        0x0
+ .v4_bx         0x000019e0        0x0 linker stubs
 
-.iplt           0x00001910        0x0
- .iplt          0x00001910        0x0 src/c/main.c.9.o
+.iplt           0x000019e0        0x0
+ .iplt          0x000019e0        0x0 src/c/main.c.9.o
 
-.rel.dyn        0x00001910        0x0
- .rel.iplt      0x00001910        0x0 src/c/main.c.9.o
- .rel.got       0x00001910        0x0 src/c/main.c.9.o
+.rel.dyn        0x000019e0        0x0
+ .rel.iplt      0x000019e0        0x0 src/c/main.c.9.o
+ .rel.got       0x000019e0        0x0 src/c/main.c.9.o
 
-.data           0x00001910       0x48
+.data           0x000019e0       0x4c
  *(.data)
- .data          0x00001910        0x0 src/c/main.c.9.o
- .data          0x00001910        0x0 gabbro/appinfo.auto.c.9.o
- .data          0x00001910        0x0 gabbro/src/resource_ids.auto.c.9.o
- .data          0x00001910        0x0 src/message_keys.auto.c.9.o
- .data          0x00001910        0x0 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
- .data          0x00001910        0x0 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
+ .data          0x000019e0        0x0 src/c/main.c.9.o
+ .data          0x000019e0        0x0 gabbro/appinfo.auto.c.9.o
+ .data          0x000019e0        0x0 gabbro/src/resource_ids.auto.c.9.o
+ .data          0x000019e0        0x0 src/message_keys.auto.c.9.o
+ .data          0x000019e0        0x0 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(pebble.o)
+ .data          0x000019e0        0x0 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
  *(.data.*)
  .data.s_battery_pct
-                0x00001910        0x1 src/c/main.c.9.o
+                0x000019e0        0x1 src/c/main.c.9.o
  .data.s_bt_connected
-                0x00001911        0x1 src/c/main.c.9.o
- *fill*         0x00001912        0x2 
+                0x000019e1        0x1 src/c/main.c.9.o
+ *fill*         0x000019e2        0x2 
  .data.s_loaded_font_idx
-                0x00001914        0x4 src/c/main.c.9.o
+                0x000019e4        0x4 src/c/main.c.9.o
  .data.s_loaded_weather_idx
-                0x00001918        0x4 src/c/main.c.9.o
+                0x000019e8        0x4 src/c/main.c.9.o
+ .data.MESSAGE_KEY_KEY_WEATHER_ICON_BLACK
+                0x000019ec        0x4 src/message_keys.auto.c.9.o
+                0x000019ec                MESSAGE_KEY_KEY_WEATHER_ICON_BLACK
  .data.MESSAGE_KEY_KEY_WEATHER_ICON
-                0x0000191c        0x4 src/message_keys.auto.c.9.o
-                0x0000191c                MESSAGE_KEY_KEY_WEATHER_ICON
+                0x000019f0        0x4 src/message_keys.auto.c.9.o
+                0x000019f0                MESSAGE_KEY_KEY_WEATHER_ICON
  .data.MESSAGE_KEY_KEY_USE_KM
-                0x00001920        0x4 src/message_keys.auto.c.9.o
-                0x00001920                MESSAGE_KEY_KEY_USE_KM
+                0x000019f4        0x4 src/message_keys.auto.c.9.o
+                0x000019f4                MESSAGE_KEY_KEY_USE_KM
  .data.MESSAGE_KEY_KEY_USE_CELSIUS
-                0x00001924        0x4 src/message_keys.auto.c.9.o
-                0x00001924                MESSAGE_KEY_KEY_USE_CELSIUS
+                0x000019f8        0x4 src/message_keys.auto.c.9.o
+                0x000019f8                MESSAGE_KEY_KEY_USE_CELSIUS
  .data.MESSAGE_KEY_KEY_TEMP_HIGH
-                0x00001928        0x4 src/message_keys.auto.c.9.o
-                0x00001928                MESSAGE_KEY_KEY_TEMP_HIGH
+                0x000019fc        0x4 src/message_keys.auto.c.9.o
+                0x000019fc                MESSAGE_KEY_KEY_TEMP_HIGH
  .data.MESSAGE_KEY_KEY_TEMP_CURR
-                0x0000192c        0x4 src/message_keys.auto.c.9.o
-                0x0000192c                MESSAGE_KEY_KEY_TEMP_CURR
+                0x00001a00        0x4 src/message_keys.auto.c.9.o
+                0x00001a00                MESSAGE_KEY_KEY_TEMP_CURR
  .data.MESSAGE_KEY_KEY_STEP_GOAL
-                0x00001930        0x4 src/message_keys.auto.c.9.o
-                0x00001930                MESSAGE_KEY_KEY_STEP_GOAL
+                0x00001a04        0x4 src/message_keys.auto.c.9.o
+                0x00001a04                MESSAGE_KEY_KEY_STEP_GOAL
  .data.MESSAGE_KEY_KEY_SHOW_SECONDS
-                0x00001934        0x4 src/message_keys.auto.c.9.o
-                0x00001934                MESSAGE_KEY_KEY_SHOW_SECONDS
+                0x00001a08        0x4 src/message_keys.auto.c.9.o
+                0x00001a08                MESSAGE_KEY_KEY_SHOW_SECONDS
  .data.MESSAGE_KEY_KEY_NUMBER_FONT
-                0x00001938        0x4 src/message_keys.auto.c.9.o
-                0x00001938                MESSAGE_KEY_KEY_NUMBER_FONT
+                0x00001a0c        0x4 src/message_keys.auto.c.9.o
+                0x00001a0c                MESSAGE_KEY_KEY_NUMBER_FONT
  .data.MESSAGE_KEY_KEY_IDLE_TIMEOUT
-                0x0000193c        0x4 src/message_keys.auto.c.9.o
-                0x0000193c                MESSAGE_KEY_KEY_IDLE_TIMEOUT
+                0x00001a10        0x4 src/message_keys.auto.c.9.o
+                0x00001a10                MESSAGE_KEY_KEY_IDLE_TIMEOUT
  .data.MESSAGE_KEY_KEY_IDLE_ON_DND
-                0x00001940        0x4 src/message_keys.auto.c.9.o
-                0x00001940                MESSAGE_KEY_KEY_IDLE_ON_DND
+                0x00001a14        0x4 src/message_keys.auto.c.9.o
+                0x00001a14                MESSAGE_KEY_KEY_IDLE_ON_DND
  .data.MESSAGE_KEY_KEY_CUSTOM_GLYPH_META
-                0x00001944        0x4 src/message_keys.auto.c.9.o
-                0x00001944                MESSAGE_KEY_KEY_CUSTOM_GLYPH_META
+                0x00001a18        0x4 src/message_keys.auto.c.9.o
+                0x00001a18                MESSAGE_KEY_KEY_CUSTOM_GLYPH_META
  .data.MESSAGE_KEY_KEY_CUSTOM_GLYPH_IDX
-                0x00001948        0x4 src/message_keys.auto.c.9.o
-                0x00001948                MESSAGE_KEY_KEY_CUSTOM_GLYPH_IDX
+                0x00001a1c        0x4 src/message_keys.auto.c.9.o
+                0x00001a1c                MESSAGE_KEY_KEY_CUSTOM_GLYPH_IDX
  .data.MESSAGE_KEY_KEY_CUSTOM_GLYPH_DATA
-                0x0000194c        0x4 src/message_keys.auto.c.9.o
-                0x0000194c                MESSAGE_KEY_KEY_CUSTOM_GLYPH_DATA
+                0x00001a20        0x4 src/message_keys.auto.c.9.o
+                0x00001a20                MESSAGE_KEY_KEY_CUSTOM_GLYPH_DATA
  .data.MESSAGE_KEY_KEY_CUSTOM_FONT_READY
-                0x00001950        0x4 src/message_keys.auto.c.9.o
-                0x00001950                MESSAGE_KEY_KEY_CUSTOM_FONT_READY
+                0x00001a24        0x4 src/message_keys.auto.c.9.o
+                0x00001a24                MESSAGE_KEY_KEY_CUSTOM_FONT_READY
  .data.MESSAGE_KEY_KEY_CLOCK_FONT_SIZE
-                0x00001954        0x4 src/message_keys.auto.c.9.o
-                0x00001954                MESSAGE_KEY_KEY_CLOCK_FONT_SIZE
-                0x00001958                        . = ALIGN (0x4)
-                0x00001958                        PROVIDE (__preinit_array_start = .)
+                0x00001a28        0x4 src/message_keys.auto.c.9.o
+                0x00001a28                MESSAGE_KEY_KEY_CLOCK_FONT_SIZE
+                0x00001a2c                        . = ALIGN (0x4)
+                0x00001a2c                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array)
-                0x00001958                        PROVIDE (__preinit_array_end = .)
-                0x00001958                        PROVIDE (__init_array_start = .)
+                0x00001a2c                        PROVIDE (__preinit_array_end = .)
+                0x00001a2c                        PROVIDE (__init_array_start = .)
  *(SORT_BY_INIT_PRIORITY(.init_array.*))
  *(.init_array)
-                0x00001958                        PROVIDE (__init_array_end = .)
-                0x00001958                        PROVIDE (__fini_array_start = .)
+                0x00001a2c                        PROVIDE (__init_array_end = .)
+                0x00001a2c                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_INIT_PRIORITY(.fini_array.*))
  *(.fini_array)
-                0x00001958                        PROVIDE (__fini_array_end = .)
+                0x00001a2c                        PROVIDE (__fini_array_end = .)
 
-.igot.plt       0x00001958        0x0
- .igot.plt      0x00001958        0x0 src/c/main.c.9.o
+.igot.plt       0x00001a2c        0x0
+ .igot.plt      0x00001a2c        0x0 src/c/main.c.9.o
 
-.got            0x00001958       0x3c
- .got           0x00001958       0x3c src/c/main.c.9.o
+.got            0x00001a2c       0x40
+ .got           0x00001a2c       0x40 src/c/main.c.9.o
 
-.got.plt        0x00001994        0xc
- .got.plt       0x00001994        0xc src/c/main.c.9.o
-                0x00001994                _GLOBAL_OFFSET_TABLE_
+.got.plt        0x00001a6c        0xc
+ .got.plt       0x00001a6c        0xc src/c/main.c.9.o
+                0x00001a6c                _GLOBAL_OFFSET_TABLE_
 
-.bss            0x000019a0     0x1180
+.bss            0x00001a78     0x1184
  *(.bss)
  *(.bss.*)
+ .bss.s_loaded_weather_black
+                0x00001a78        0x1 src/c/main.c.9.o
  .bss.s_has_custom_font
-                0x000019a0        0x1 src/c/main.c.9.o
+                0x00001a79        0x1 src/c/main.c.9.o
  .bss.s_custom_glyphs
-                0x000019a1     0x10a1 src/c/main.c.9.o
+                0x00001a7a     0x10a1 src/c/main.c.9.o
  .bss.s_dist_buf
-                0x00002a42       0x10 src/c/main.c.9.o
+                0x00002b1b       0x10 src/c/main.c.9.o
  .bss.s_steps_buf
-                0x00002a52        0xc src/c/main.c.9.o
- .bss.s_hr_buf  0x00002a5e        0xc src/c/main.c.9.o
+                0x00002b2b        0xc src/c/main.c.9.o
+ .bss.s_hr_buf  0x00002b37        0xc src/c/main.c.9.o
  .bss.s_active_buf
-                0x00002a6a       0x10 src/c/main.c.9.o
+                0x00002b43       0x10 src/c/main.c.9.o
  .bss.s_weather_buf
-                0x00002a7a       0x10 src/c/main.c.9.o
+                0x00002b53       0x10 src/c/main.c.9.o
  .bss.s_idle_date_buf
-                0x00002a8a        0xc src/c/main.c.9.o
+                0x00002b63        0xc src/c/main.c.9.o
  .bss.s_date_buf
-                0x00002a96        0x4 src/c/main.c.9.o
+                0x00002b6f        0x4 src/c/main.c.9.o
  .bss.s_month_buf
-                0x00002a9a        0x4 src/c/main.c.9.o
+                0x00002b73        0x4 src/c/main.c.9.o
  .bss.s_day_buf
-                0x00002a9e        0x8 src/c/main.c.9.o
+                0x00002b77        0x8 src/c/main.c.9.o
  .bss.s_time_buf
-                0x00002aa6        0x8 src/c/main.c.9.o
- *fill*         0x00002aae        0x2 
+                0x00002b7f        0x8 src/c/main.c.9.o
+ *fill*         0x00002b87        0x1 
  .bss.s_idle_timer
-                0x00002ab0        0x4 src/c/main.c.9.o
+                0x00002b88        0x4 src/c/main.c.9.o
  .bss.s_is_idle
-                0x00002ab4        0x1 src/c/main.c.9.o
- *fill*         0x00002ab5        0x3 
+                0x00002b8c        0x1 src/c/main.c.9.o
+ *fill*         0x00002b8d        0x3 
  .bss.s_font_16
-                0x00002ab8        0x4 src/c/main.c.9.o
+                0x00002b90        0x4 src/c/main.c.9.o
  .bss.s_font_18
-                0x00002abc        0x4 src/c/main.c.9.o
+                0x00002b94        0x4 src/c/main.c.9.o
  .bss.s_font_22
-                0x00002ac0        0x4 src/c/main.c.9.o
+                0x00002b98        0x4 src/c/main.c.9.o
  .bss.s_font_32
-                0x00002ac4        0x4 src/c/main.c.9.o
+                0x00002b9c        0x4 src/c/main.c.9.o
  .bss.s_font_48
-                0x00002ac8        0x4 src/c/main.c.9.o
+                0x00002ba0        0x4 src/c/main.c.9.o
  .bss.s_font_60
-                0x00002acc        0x4 src/c/main.c.9.o
+                0x00002ba4        0x4 src/c/main.c.9.o
  .bss.s_font_day
-                0x00002ad0        0x4 src/c/main.c.9.o
+                0x00002ba8        0x4 src/c/main.c.9.o
  .bss.s_weather_bitmap
-                0x00002ad4        0x4 src/c/main.c.9.o
+                0x00002bac        0x4 src/c/main.c.9.o
  .bss.s_icon_lock
-                0x00002ad8        0x4 src/c/main.c.9.o
+                0x00002bb0        0x4 src/c/main.c.9.o
  .bss.s_icon_dnd
-                0x00002adc        0x4 src/c/main.c.9.o
+                0x00002bb4        0x4 src/c/main.c.9.o
  .bss.s_icon_blue
-                0x00002ae0        0x4 src/c/main.c.9.o
+                0x00002bb8        0x4 src/c/main.c.9.o
  .bss.s_icon_alarm
-                0x00002ae4        0x4 src/c/main.c.9.o
+                0x00002bbc        0x4 src/c/main.c.9.o
  .bss.s_idle_bg
-                0x00002ae8        0x4 src/c/main.c.9.o
+                0x00002bc0        0x4 src/c/main.c.9.o
  .bss.s_lcars_bg
-                0x00002aec        0x4 src/c/main.c.9.o
+                0x00002bc4        0x4 src/c/main.c.9.o
  .bss.s_canvas_layer
-                0x00002af0        0x4 src/c/main.c.9.o
+                0x00002bc8        0x4 src/c/main.c.9.o
  .bss.s_main_window
-                0x00002af4        0x4 src/c/main.c.9.o
+                0x00002bcc        0x4 src/c/main.c.9.o
  .bss.s_settings
-                0x00002af8       0x24 src/c/main.c.9.o
+                0x00002bd0       0x28 src/c/main.c.9.o
  .bss.s_atexit_run
-                0x00002b1c        0x4 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
+                0x00002bf8        0x4 /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
 
 DISCARD
  libc.a(*)
@@ -1807,22 +1813,22 @@ LOAD /Users/buck/Library/Application Support/Pebble SDK/SDKs/4.44/toolchain/arm-
 LOAD /Users/buck/Library/Application Support/Pebble SDK/SDKs/4.44/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7-m/nofp/libm.a
 LOAD /Users/buck/Library/Application Support/Pebble SDK/SDKs/4.44/toolchain/arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.2.1/thumb/v7-m/nofp/libgcc.a
 
-.debug_info     0x00000000     0x3778
- .debug_info    0x00000000     0x2edf src/c/main.c.9.o
- .debug_info    0x00002edf      0x35f gabbro/appinfo.auto.c.9.o
- .debug_info    0x0000323e      0x3cd gabbro/src/resource_ids.auto.c.9.o
- .debug_info    0x0000360b      0x16d src/message_keys.auto.c.9.o
+.debug_info     0x00000000     0x391d
+ .debug_info    0x00000000     0x3074 src/c/main.c.9.o
+ .debug_info    0x00003074      0x35f gabbro/appinfo.auto.c.9.o
+ .debug_info    0x000033d3      0x3cd gabbro/src/resource_ids.auto.c.9.o
+ .debug_info    0x000037a0      0x17d src/message_keys.auto.c.9.o
 
-.debug_abbrev   0x00000000      0x7ba
- .debug_abbrev  0x00000000      0x64c src/c/main.c.9.o
- .debug_abbrev  0x0000064c       0xda gabbro/appinfo.auto.c.9.o
- .debug_abbrev  0x00000726       0x4a gabbro/src/resource_ids.auto.c.9.o
- .debug_abbrev  0x00000770       0x4a src/message_keys.auto.c.9.o
+.debug_abbrev   0x00000000      0x7b2
+ .debug_abbrev  0x00000000      0x644 src/c/main.c.9.o
+ .debug_abbrev  0x00000644       0xda gabbro/appinfo.auto.c.9.o
+ .debug_abbrev  0x0000071e       0x4a gabbro/src/resource_ids.auto.c.9.o
+ .debug_abbrev  0x00000768       0x4a src/message_keys.auto.c.9.o
 
 .debug_loclists
-                0x00000000      0x94e
+                0x00000000      0xa5f
  .debug_loclists
-                0x00000000      0x94e src/c/main.c.9.o
+                0x00000000      0xa5f src/c/main.c.9.o
 
 .debug_aranges  0x00000000      0x110
  .debug_aranges
@@ -1835,22 +1841,22 @@ LOAD /Users/buck/Library/Application Support/Pebble SDK/SDKs/4.44/toolchain/arm-
                 0x000000f8       0x18 src/message_keys.auto.c.9.o
 
 .debug_rnglists
-                0x00000000      0x252
+                0x00000000      0x286
  .debug_rnglists
-                0x00000000      0x252 src/c/main.c.9.o
+                0x00000000      0x286 src/c/main.c.9.o
 
-.debug_line     0x00000000     0x1a69
- .debug_line    0x00000000     0x1641 src/c/main.c.9.o
- .debug_line    0x00001641      0x1ab gabbro/appinfo.auto.c.9.o
- .debug_line    0x000017ec      0x142 gabbro/src/resource_ids.auto.c.9.o
- .debug_line    0x0000192e      0x13b src/message_keys.auto.c.9.o
+.debug_line     0x00000000     0x1b75
+ .debug_line    0x00000000     0x174d src/c/main.c.9.o
+ .debug_line    0x0000174d      0x1ab gabbro/appinfo.auto.c.9.o
+ .debug_line    0x000018f8      0x142 gabbro/src/resource_ids.auto.c.9.o
+ .debug_line    0x00001a3a      0x13b src/message_keys.auto.c.9.o
 
-.debug_str      0x00000000     0x2164
- .debug_str     0x00000000     0x2164 src/c/main.c.9.o
-                               0x190f (size before relaxing)
- .debug_str     0x00002164      0x4de gabbro/appinfo.auto.c.9.o
- .debug_str     0x00002164      0x742 gabbro/src/resource_ids.auto.c.9.o
- .debug_str     0x00002164      0x319 src/message_keys.auto.c.9.o
+.debug_str      0x00000000     0x21e5
+ .debug_str     0x00000000     0x21e5 src/c/main.c.9.o
+                               0x1996 (size before relaxing)
+ .debug_str     0x000021e5      0x4de gabbro/appinfo.auto.c.9.o
+ .debug_str     0x000021e5      0x742 gabbro/src/resource_ids.auto.c.9.o
+ .debug_str     0x000021e5      0x33c src/message_keys.auto.c.9.o
 
 .comment        0x00000000       0x7d
  .comment       0x00000000       0x7d src/c/main.c.9.o
@@ -1875,5 +1881,5 @@ LOAD /Users/buck/Library/Application Support/Pebble SDK/SDKs/4.44/toolchain/arm-
  .ARM.attributes
                 0x000000cf       0x2d /Users/buck/Library/Application Support/Pebble SDK/SDKs/current/sdk-core/pebble/gabbro/lib/libpebble.a(entry.o)
 
-.debug_frame    0x00000000      0x2f0
- .debug_frame   0x00000000      0x2f0 src/c/main.c.9.o
+.debug_frame    0x00000000      0x300
+ .debug_frame   0x00000000      0x300 src/c/main.c.9.o

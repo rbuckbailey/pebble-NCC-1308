@@ -154,35 +154,35 @@
 	// Authentic Zepp OS / Amazfit 28-icon weather index mapping (0.png .. 27.png)
 	function mapWmoToZepp28(wmo, isDay) {
 	  switch (wmo) {
-	    case 0: return isDay ? 21 : 22;             // Sunny (Day) / Clear (Night)
-	    case 1:
-	    case 2: return isDay ? 23 : 24;             // Partly Cloudy (Day / Night)
-	    case 3: return 0;                           // Cloudy / Overcast (0 or 25)
+	    case 0: return isDay ? 0 : 12;              // Clear / Sunny (Day / Night)
+	    case 1: return isDay ? 1 : 13;              // Mainly clear (Day / Night)
+	    case 2: return isDay ? 2 : 14;              // Partly cloudy (Day / Night)
+	    case 3: return 3;                           // Overcast
 	    case 45:
-	    case 48: return 15;                         // Fog
+	    case 48: return 11;                         // Fog
 	    case 51:
-	    case 53:
+	    case 53: return 4;                          // Drizzle
 	    case 55:
-	    case 61: return 5;                          // Light Rain / Drizzle
-	    case 63: return 6;                          // Moderate Rain
-	    case 65: return 7;                          // Heavy Rain
 	    case 56:
-	    case 57:
+	    case 57: return 15;                         // Dense / Freezing drizzle
+	    case 61: return 4;                          // Slight rain
+	    case 63: return 5;                          // Moderate rain
+	    case 65: return 6;                          // Heavy rain
 	    case 66:
-	    case 67: return 4;                          // Sleet / Freezing Rain
-	    case 71: return 11;                         // Light Snow
-	    case 73: return 12;                         // Moderate Snow
+	    case 67: return 16;                         // Freezing rain
+	    case 71: return 7;                          // Slight snow
+	    case 73: return 8;                          // Moderate snow
 	    case 75:
-	    case 77: return 13;                         // Heavy Snow
+	    case 77: return 9;                          // Heavy snow
 	    case 80:
-	    case 81: return isDay ? 1 : 26;             // Rain Shower (Day / Night)
-	    case 82: return 8;                          // Torrential Rain Shower
+	    case 81: return isDay ? 17 : 18;            // Rain showers (Day / Night)
+	    case 82: return 6;                          // Violent rain showers
 	    case 85:
-	    case 86: return isDay ? 14 : 27;            // Snow Shower (Day / Night)
-	    case 95: return 2;                          // Thunder Shower
+	    case 86: return isDay ? 19 : 20;            // Snow showers (Day / Night)
+	    case 95: return 10;                         // Thunderstorm
 	    case 96:
-	    case 99: return 3;                          // Rain / Thunderstorm with Hail
-	    default: return isDay ? 23 : 24;
+	    case 99: return 21;                         // Thunderstorm with hail
+	    default: return isDay ? 0 : 12;
 	  }
 	}
 	
@@ -293,7 +293,7 @@
 /* 5 */
 /***/ (function(module, exports) {
 
-	module.exports = {"KEY_CLOCK_FONT_SIZE":10010,"KEY_CUSTOM_FONT_READY":10011,"KEY_CUSTOM_GLYPH_DATA":10014,"KEY_CUSTOM_GLYPH_IDX":10012,"KEY_CUSTOM_GLYPH_META":10013,"KEY_IDLE_ON_DND":10005,"KEY_IDLE_TIMEOUT":10004,"KEY_NUMBER_FONT":10009,"KEY_SHOW_SECONDS":10003,"KEY_STEP_GOAL":10008,"KEY_TEMP_CURR":10000,"KEY_TEMP_HIGH":10001,"KEY_USE_CELSIUS":10006,"KEY_USE_KM":10007,"KEY_WEATHER_ICON":10002}
+	module.exports = {"KEY_CLOCK_FONT_SIZE":10011,"KEY_CUSTOM_FONT_READY":10012,"KEY_CUSTOM_GLYPH_DATA":10015,"KEY_CUSTOM_GLYPH_IDX":10013,"KEY_CUSTOM_GLYPH_META":10014,"KEY_IDLE_ON_DND":10006,"KEY_IDLE_TIMEOUT":10005,"KEY_NUMBER_FONT":10010,"KEY_SHOW_SECONDS":10004,"KEY_STEP_GOAL":10009,"KEY_TEMP_CURR":10000,"KEY_TEMP_HIGH":10001,"KEY_USE_CELSIUS":10007,"KEY_USE_KM":10008,"KEY_WEATHER_ICON":10002,"KEY_WEATHER_ICON_BLACK":10003}
 
 /***/ }),
 /* 6 */
@@ -378,6 +378,12 @@
 	        "defaultValue": false
 	      }
 	    ]
+	  },
+	  {
+	        "type": "toggle",
+	        "messageKey": "KEY_WEATHER_ICON_BLACK",
+	        "label": "Use Black Weather Icons",
+	        "defaultValue": false
 	  },
 	  { "type": "submit", "defaultValue": "Save Settings" }
 	];

@@ -17,10 +17,11 @@
       "watchface": true
     },
     "capabilities": ["location", "configurable"],
-      "messageKeys": [
+"messageKeys": [
       "KEY_TEMP_CURR",
       "KEY_TEMP_HIGH",
       "KEY_WEATHER_ICON",
+      "KEY_WEATHER_ICON_BLACK",
       "KEY_SHOW_SECONDS",
       "KEY_IDLE_TIMEOUT",
       "KEY_IDLE_ON_DND",
@@ -34,7 +35,7 @@
       "KEY_CUSTOM_GLYPH_META",
       "KEY_CUSTOM_GLYPH_DATA"
     ],
-    "resources": {
+     "resources": {
       "media": [
         { "type": "bitmap", "name": "IMAGE_BACKGROUND", "file": "images/background.png" },
         { "type": "bitmap", "name": "IMAGE_IDLE_SCREEN", "file": "images/idle_screen.png" },
